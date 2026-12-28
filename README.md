@@ -159,7 +159,7 @@ git push -u origin main
 
 **Юу аль хэдийн тохируулагдсан бэ:**
 
-- `public/_redirects` — SPA routing (`/budgets` гэх мэт хуудсыг шууд нээхэд 404 гарахгүй).
+- `wrangler.jsonc` — SPA горим (`/budgets` гэх мэт хуудсыг шууд нээхэд 404 гарахгүй). Cloudflare-ийн шинэ "Workers" урсгалаар үүсгэсэн бол Deploy command: `npx wrangler deploy`.
 - `public/_headers` — аюулгүй байдлын толгойнууд (CSP, X-Frame-Options, noindex).
 
 > Орчны хувьсагч өөрчилсний дараа **Deployments → Retry deployment** хийнэ (Vite утгуудыг build хийх үед суулгадаг).
