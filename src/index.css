@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme inline {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #eff6ff;
+  --accent-foreground: #1d4ed8;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --income: #16a34a;
+  --expense: #b91c1c;
+  --warning: #d97706;
+  --border: #e5e7eb;
+  --input: #e2e8f0;
+  --ring: #93c5fd;
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #334155;
+  --sidebar-accent: #e8eefc;
+  --sidebar-border: #e5e7eb;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .markdown-body h1 { @apply mt-4 mb-2 text-2xl font-semibold; }
+  .markdown-body h2 { @apply mt-4 mb-2 text-xl font-semibold; }
+  .markdown-body h3 { @apply mt-3 mb-1 text-lg font-semibold; }
+  .markdown-body p { @apply my-2 leading-relaxed; }
+  .markdown-body ul { @apply my-2 list-disc pl-6; }
+  .markdown-body ol { @apply my-2 list-decimal pl-6; }
+  .markdown-body li { @apply my-0.5; }
+  .markdown-body a { @apply text-primary underline; }
+  .markdown-body blockquote { @apply my-2 border-l-4 border-border pl-3 text-muted-foreground; }
+  .markdown-body code { @apply rounded bg-muted px-1 py-0.5 text-sm; }
+  .markdown-body pre { @apply my-2 overflow-x-auto rounded-lg bg-muted p-3; }
+  .markdown-body pre code { @apply bg-transparent p-0; }
+  .markdown-body table { @apply my-2 w-full border-collapse text-sm; }
+  .markdown-body th,
+  .markdown-body td { @apply border border-border px-2 py-1 text-left; }
+  .markdown-body input[type='checkbox'] { @apply mr-1.5 align-middle; }
+}
